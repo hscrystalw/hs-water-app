@@ -459,4 +459,30 @@
         const opt = document.createElement("option");
         opt.value = c.id;
         opt.textContent = `${c.name} (Khali: ${c.pendingCampers} | ₹${c.dueBalance})`;
-        selEl.a
+        selEl.appendChild(opt);
+
+        const isInactive = c.lastSupplyDate && (now - c.lastSupplyDate > SEVEN_DAYS_MS);
+        const li = document.createElement("li");
+        li.style.cssText = "padding:10px; border-bottom:1px solid #eee; display:flex; justify-content:space-between; align-items:center;";
+        li.innerHTML = `
+          <div>
+            <strong>${c.name}</strong> ${isInactive ? '<span style="color:red;font-size:11px;">(7+ din se inactive)</span>' : ''}<br>
+            <small>Khali Camper: ${c.pendingCampers || 0} | Bakaya: ₹${c.dueBalance || 0}</small>
+          </div>
+          <button onclick="receiveCustomerPayment('${c.id}', '${c.name}', ${c.dueBalance || 0}, ${c.pendingCampers || 0})" style="padding:6px 10px; background:#0284c7; color:#fff; border:none; border-radius:6px;">Jama Karein</button>
+        `;
+        listEl.appendChild(li);
+
+        if (isInactive && smsEl) {
+          const smsLi = document.createElement("li");
+          smsLi.innerHTML = `${c.name} (${c.phone || 'No Phone'}) - 7 din se order nahi aaya`;
+          smsEl.appendChild(smsLi);
+        }
+      });
+
+      document.getElementById("statCampers").innerText = totalCampers;
+      document.getElementById("statDue").innerText = "₹" + totalMarketDue;
+    };
+  </script>
+</body>
+</html>
