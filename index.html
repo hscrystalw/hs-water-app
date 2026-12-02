@@ -2,304 +2,271 @@
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>HS Crystal Water - Complete Manager</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HS Crystal Water - Camper & Quality Manager</title>
   <style>
-    :root {
-      --primary: #0284c7;
-      --primary-dark: #0369a1;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --danger: #dc2626;
-      --success: #16a34a;
-      --warning: #d97706;
-      --purple: #7c3aed;
-    }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 75px; }
-    header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;
-      position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 6px rgba(0,0,0,0.12);
-    }
-    header h1 { margin: 0; font-size: 18px; }
-    .btn-logout { background: rgba(255,255,255,0.2); border: none; color: #fff; padding: 6px 10px; border-radius: 6px; font-size: 12px; cursor: pointer; }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { margin: 0; background: #f1f5f9; color: #1e293b; padding-bottom: 85px; }
+    header { background: linear-gradient(135deg, #0284c7, #0369a1); color: white; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+    header h1 { margin: 0; font-size: 19px; }
+    .logout-btn { background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.4); padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+    
     .container { max-width: 720px; margin: 0 auto; padding: 14px; }
-    .card { background: var(--card); border-radius: 12px; padding: 14px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
-    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
-    .stat-box { background: var(--card); padding: 10px; border-radius: 10px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
-    .stat-box small { color: var(--muted); font-size: 11px; display: block; }
-    .stat-box strong { font-size: 15px; color: var(--primary-dark); }
-    .ledger-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-    .ledger-card { padding: 12px; border-radius: 10px; background: #f8fafc; border: 1px solid #e2e8f0; }
-    .ledger-card small { font-size: 11px; color: var(--muted); display: block; }
-    .ledger-card strong { font-size: 17px; display: block; margin-top: 2px; }
-    .net-banner {
-      background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff; padding: 14px;
-      border-radius: 12px; text-align: center; margin-bottom: 14px;
-    }
-    .net-banner small { color: #94a3b8; font-size: 12px; }
-    .net-banner h2 { margin: 4px 0 0; font-size: 24px; color: #38bdf8; }
-    label { display: block; font-size: 12px; font-weight: 600; margin: 8px 0 4px; color: var(--muted); }
-    input, select {
-      width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #fff;
-    }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .btn {
-      width: 100%; padding: 11px; border: none; border-radius: 8px; font-size: 14px; font-weight: 600;
-      cursor: pointer; margin-top: 10px; color: #fff; background: var(--primary);
-    }
-    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 6px; border: none; color: #fff; cursor: pointer; display: inline-block; text-decoration: none; margin-right: 4px; margin-top: 6px; }
-    .bg-green { background: var(--success); }
-    .bg-orange { background: var(--warning); }
-    .bg-red { background: var(--danger); }
-    .bg-blue { background: var(--primary); }
-    .bg-purple { background: var(--purple); }
-    .badge { padding: 3px 7px; border-radius: 99px; font-size: 11px; font-weight: 600; }
-    .badge-warn { background: #fef3c7; color: #92400e; }
-    .badge-ok { background: #dcfce7; color: #166534; }
-    .item-card { border-left: 4px solid var(--primary); padding: 10px; background: #f8fafc; border-radius: 8px; margin-bottom: 10px; }
-    .item-card.due-7 { border-left-color: var(--danger); background: #fef2f2; }
-    .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #e2e8f0;
-      display: grid; grid-template-columns: repeat(5, 1fr); z-index: 100;
-    }
-    .nav-btn {
-      border: none; background: none; padding: 10px 2px; font-size: 11px; font-weight: 600; color: var(--muted); cursor: pointer;
-    }
-    .nav-btn.active { color: var(--primary); border-top: 2px solid var(--primary); }
-    .hidden { display: none !important; }
-    #loginScreen { max-width: 380px; margin: 60px auto; padding: 20px; }
+    
+    /* Login Screen */
+    #loginBox { max-width: 380px; margin: 70px auto; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center; }
+    #loginBox h2 { margin-top: 0; color: #0284c7; }
+    
+    /* Stats Cards */
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    .stat-card { background: white; padding: 12px 8px; border-radius: 10px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.06); }
+    .stat-card small { display: block; font-size: 11px; color: #64748b; margin-bottom: 4px; }
+    .stat-card strong { font-size: 17px; color: #0f172a; }
+    
+    /* Cards & Forms */
+    .card { background: white; padding: 16px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); margin-bottom: 16px; }
+    .card h3 { margin: 0 0 12px 0; font-size: 16px; color: #0369a1; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+    label { display: block; font-size: 12px; font-weight: 600; color: #475569; margin: 8px 0 4px; }
+    input, select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #fff; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    
+    .btn { width: 100%; padding: 11px; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 12px; color: white; }
+    .btn-green { background: #16a34a; }
+    .btn-blue { background: #0284c7; }
+    .btn-orange { background: #d97706; }
+    .btn-red { background: #dc2626; }
+    
+    /* Lists */
+    ul.item-list { list-style: none; padding: 0; margin: 0; }
+    ul.item-list li { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid #f1f5f9; gap: 8px; }
+    ul.item-list li:last-child { border-bottom: none; }
+    .action-btns { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+    .sm-btn { border: none; color: white; padding: 5px 8px; border-radius: 5px; font-size: 11px; cursor: pointer; font-weight: 600; }
+    
+    /* Bottom Navigation */
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; display: flex; border-top: 1px solid #cbd5e1; z-index: 100; box-shadow: 0 -2px 8px rgba(0,0,0,0.06); }
+    .nav-btn { flex: 1; padding: 10px 4px; border: none; background: none; font-size: 11px; font-weight: 600; color: #64748b; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .nav-btn.active { color: #0284c7; background: #f0f9ff; border-top: 3px solid #0284c7; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
   </style>
 </head>
 <body>
 
-  <!-- LOGIN SCREEN -->
-  <div id="loginScreen" class="card">
-    <h2 style="margin-top:0; color:var(--primary-dark); text-align:center;">HS Crystal Water</h2>
-    <p style="text-align:center; font-size:13px; color:var(--muted);">Authorized Devices Only</p>
-    <label>Email</label>
-    <input type="email" id="loginEmail" placeholder="admin@hscrystal.com" />
-    <label>Password</label>
-    <input type="password" id="loginPass" placeholder="••••••••" />
-    <button class="btn" onclick="loginUser()">Login Karein</button>
-    <p id="loginError" style="color:var(--danger); font-size:12px; text-align:center;"></p>
+  <!-- Login Box -->
+  <div id="loginBox">
+    <h2>HS Crystal Water</h2>
+    <p style="font-size:13px; color:#64748b;">Apne Admin Email aur Password se Login karein</p>
+    <input type="email" id="loginEmail" placeholder="Email Address" style="margin-bottom:10px;" />
+    <input type="password" id="loginPass" placeholder="Password" />
+    <button class="btn btn-blue" onclick="loginUser()">Login Karein</button>
   </div>
 
-  <!-- MAIN APP -->
-  <div id="appScreen" class="hidden">
+  <!-- Main App -->
+  <div id="appBox" style="display:none;">
     <header>
       <h1>HS Crystal Water</h1>
-      <button class="btn-logout" onclick="logoutUser()">Logout</button>
+      <button class="logout-btn" onclick="logoutUser()">Logout</button>
     </header>
 
     <div class="container">
-      <!-- TOP QUICK SUMMARY -->
+      <!-- Top Summary Cards -->
       <div class="stats-grid">
-        <div class="stat-box"><small>Market Campers</small><strong id="statCampers">0</strong></div>
-        <div class="stat-box"><small>Market Bakaya</small><strong id="statDue">₹0</strong></div>
-        <div class="stat-box"><small>Net Balance</small><strong id="statNetTop" style="color:var(--success);">₹0</strong></div>
+        <div class="stat-card">
+          <small>Market Campers</small>
+          <strong id="statCampers">0</strong>
+        </div>
+        <div class="stat-card">
+          <small>Market Bakaya</small>
+          <strong id="statDue">₹0</strong>
+        </div>
+        <div class="stat-card">
+          <small>Net Balance</small>
+          <strong id="statNet">₹0</strong>
+        </div>
       </div>
 
-      <!-- TAB 1: DAILY SUPPLY & CUSTOMERS -->
-      <div id="tab-customers">
+      <!-- TAB 1: DAILY SUPPLY -->
+      <div id="tab-supply" class="tab-content active">
         <div class="card">
-          <h3 style="margin:0 0 8px; font-size:15px;">Daily Camper Supply / Return</h3>
+          <h3>Daily Camper Supply / Return</h3>
           <label>Grahak Chunein</label>
-          <select id="supplyCustomerSelect"></select>
-          <div class="row">
+          <select id="supplyCustSelect">
+            <option value="">-- Grahak Chunein --</option>
+          </select>
+          <div class="row-2">
             <div>
               <label>Bhare Diye (Delivered)</label>
-              <input type="number" id="delCount" value="1" min="0" />
+              <input type="number" id="deliveredCount" value="1" min="0" />
             </div>
             <div>
               <label>Khali Liye (Returned)</label>
-              <input type="number" id="retCount" value="1" min="0" />
+              <input type="number" id="returnedCount" value="1" min="0" />
             </div>
           </div>
           <label>Aaj Jama Payment (₹)</label>
-          <input type="number" id="paidToday" value="0" min="0" />
-          <button class="btn bg-green" onclick="saveDailyEntry()">Entry Save Karein</button>
+          <input type="number" id="paidAmount" value="0" min="0" />
+          <button class="btn btn-green" onclick="addSupply()">Entry Save Karein</button>
         </div>
 
         <div class="card">
-          <h3 style="margin:0 0 8px; font-size:15px;">Sabhi Grahak (Khata)</h3>
-          <input type="text" id="searchBox" placeholder="Naam ya mobile se search karein..." onkeyup="renderCustomers()" style="margin-bottom:10px;" />
-          <div id="customerList"></div>
-        </div>
-      </div>
-
-      <!-- TAB 2: ADD NEW CUSTOMER -->
-      <div id="tab-add" class="hidden">
-        <div class="card">
-          <h3 style="margin:0 0 8px; font-size:15px;">Naya Regular Grahak Jodein</h3>
-          <label>Grahak / Dukan ka Naam</label>
-          <input type="text" id="cName" placeholder="e.g. Sharma General Store" />
-          <label>Mobile Number (10 digit)</label>
-          <input type="tel" id="cPhone" placeholder="9876543210" />
-          <label>Area / Pata</label>
-          <input type="text" id="cAddr" placeholder="Srinagar Market" />
-          <div class="row">
-            <div>
-              <label>Rate / Camper (₹)</label>
-              <input type="number" id="cRate" value="25" />
-            </div>
-            <div>
-              <label>Shuruati Khali Camper</label>
-              <input type="number" id="cPending" value="0" />
-            </div>
-          </div>
-          <label>Purana Bakaya (₹)</label>
-          <input type="number" id="cDue" value="0" />
-          <button class="btn" onclick="addCustomer()">Grahak Save Karein</button>
+          <h3>Sabhi Grahak (Khata)</h3>
+          <input type="text" id="searchCustInput" placeholder="Naam ya mobile se search karein..." onkeyup="renderCustomers()" style="margin-bottom:10px;" />
+          <ul id="customerList" class="item-list"></ul>
         </div>
       </div>
 
-      <!-- TAB 3: 7-DAY SMS REMINDER -->
-      <div id="tab-sms" class="hidden">
+      <!-- TAB 2: ADD / MANAGE GRAHAK -->
+      <div id="tab-grahak" class="tab-content">
         <div class="card">
-          <h3 style="margin:0 0 6px; font-size:15px;">7-Day Weekly SMS / WhatsApp Reminder</h3>
-          <p style="font-size:12px; color:var(--muted); margin-top:0;">Jin grahakon ko 7 ya zyada din ho gaye hain, unhe 1-click mein SMS/WhatsApp bhejein:</p>
-          <div id="smsList"></div>
-        </div>
-      </div>
-
-      <!-- TAB 4: EVENT / FUNCTION BOOKING -->
-      <div id="tab-events" class="hidden">
-        <div class="card">
-          <h3 style="margin:0 0 8px; font-size:15px;">Naya Event / Function Booking</h3>
-          <div class="row">
-            <div>
-              <label>Party / Grahak Naam</label>
-              <input type="text" id="eName" placeholder="Verma Ji Shadi" />
-            </div>
+          <h3 id="custFormTitle">Naya Grahak Jodein</h3>
+          <input type="hidden" id="editCustId" />
+          <label>Grahak ka Naam *</label>
+          <input type="text" id="custName" placeholder="Jaise: Ramesh Kumar" />
+          <div class="row-2">
             <div>
               <label>Mobile Number</label>
-              <input type="tel" id="ePhone" placeholder="9876543210" />
+              <input type="tel" id="custPhone" placeholder="9876543210" />
+            </div>
+            <div>
+              <label>Camper Rate (₹)</label>
+              <input type="number" id="custRate" value="20" />
             </div>
           </div>
-          <div class="row">
+          <label>Pata / Address</label>
+          <input type="text" id="custAddress" placeholder="Srinagar / Colony ka naam" />
+          <button class="btn btn-blue" id="saveCustBtn" onclick="saveCustomer()">Grahak Save Karein</button>
+          <button class="btn btn-orange" id="cancelEditCustBtn" onclick="resetCustomerForm()" style="display:none; margin-top:8px;">Edit Cancel Karein</button>
+        </div>
+
+        <div class="card">
+          <h3>Grahak List (Edit / Delete)</h3>
+          <ul id="manageCustomerList" class="item-list"></ul>
+        </div>
+      </div>
+
+      <!-- TAB 3: 7D SMS REMINDER -->
+      <div id="tab-sms" class="tab-content">
+        <div class="card">
+          <h3>7 Din Se Inactive Grahak (Reminder)</h3>
+          <p style="font-size:12px; color:#64748b; margin-top:0;">Jin grahakon ne 7 din se order nahi diya hai ya jinke paas khali camper ruke hain:</p>
+          <ul id="smsList" class="item-list"></ul>
+        </div>
+      </div>
+
+      <!-- TAB 4: EVENTS BOOKING -->
+      <div id="tab-events" class="tab-content">
+        <div class="card">
+          <h3>Nayi Event / Shaadi Booking</h3>
+          <label>Event / Party ka Naam *</label>
+          <input type="text" id="eventName" placeholder="Jaise: Sharma Ji Wedding" />
+          <div class="row-2">
             <div>
               <label>Event Date</label>
-              <input type="date" id="eDate" />
+              <input type="date" id="eventDate" />
             </div>
             <div>
-              <label>Total Campers Booked</label>
-              <input type="number" id="eCampers" value="20" />
+              <label>Total Campers</label>
+              <input type="number" id="eventCampers" placeholder="50" />
             </div>
           </div>
-          <div class="row">
+          <div class="row-2">
             <div>
-              <label>Rate / Camper (₹)</label>
-              <input type="number" id="eRate" value="25" />
+              <label>Total Bill (₹)</label>
+              <input type="number" id="eventAmount" placeholder="1000" />
             </div>
             <div>
               <label>Advance Jama (₹)</label>
-              <input type="number" id="eAdv" value="0" />
+              <input type="number" id="eventPaid" placeholder="500" />
             </div>
           </div>
-          <button class="btn bg-orange" onclick="addEvent()">Event Book Karein</button>
+          <button class="btn btn-blue" onclick="addEvent()">Event Save Karein</button>
         </div>
 
         <div class="card">
-          <h3 style="margin:0 0 8px; font-size:15px;">Active & Past Events</h3>
-          <div id="eventList"></div>
+          <h3>Upcoming & Past Events</h3>
+          <ul id="eventList" class="item-list"></ul>
         </div>
       </div>
 
-      <!-- TAB 5: TOTAL BALANCE & MAINTENANCE / EXPENSES -->
-      <div id="tab-accounts" class="hidden">
-        <div class="net-banner">
-          <small>SHUDH BACHAT (NET CASH IN HAND)</small>
-          <h2 id="accNetBalance">₹0</h2>
-          <small id="accFormulaText" style="font-size:11px;">(Daily + Events Income) - Total Kharcha</small>
-        </div>
-
-        <div class="ledger-grid">
-          <div class="ledger-card" style="border-left: 4px solid var(--success);">
-            <small>Daily Supply se Aaya</small>
-            <strong id="accDailyIncome" style="color:var(--success);">₹0</strong>
-            <small id="accDailyDue" style="color:var(--danger); margin-top:4px;">Bakaya: ₹0</small>
-          </div>
-          <div class="ledger-card" style="border-left: 4px solid var(--warning);">
-            <small>Events / Party se Aaya</small>
-            <strong id="accEventIncome" style="color:var(--warning);">₹0</strong>
-            <small id="accEventDue" style="color:var(--danger); margin-top:4px;">Bakaya: ₹0</small>
-          </div>
-          <div class="ledger-card" style="border-left: 4px solid var(--primary);">
-            <small>Total Aamdani (Income)</small>
-            <strong id="accTotalIncome" style="color:var(--primary-dark);">₹0</strong>
-          </div>
-          <div class="ledger-card" style="border-left: 4px solid var(--danger);">
-            <small>Maintenance & Kharcha</small>
-            <strong id="accTotalExpense" style="color:var(--danger);">₹0</strong>
-          </div>
-        </div>
-
-        <!-- ADD MAINTENANCE / EXPENSE FORM -->
+      <!-- TAB 5: HISAB KHARCH -->
+      <div id="tab-hisab" class="tab-content">
         <div class="card">
-          <h3 style="margin:0 0 8px; font-size:15px;">Maintenance / Kharcha Jodein</h3>
-          <div class="row">
+          <h3>Naya Kharch (Expense) Jodein</h3>
+          <label>Kharch ka Vivaran *</label>
+          <input type="text" id="expTitle" placeholder="Jaise: Petrol, Bottle Cap, Bijli Bill" />
+          <div class="row-2">
+            <div>
+              <label>Rakam (₹) *</label>
+              <input type="number" id="expAmount" placeholder="500" />
+            </div>
             <div>
               <label>Category</label>
               <select id="expCategory">
-                <option value="Plant Maintenance">Plant Maintenance / RO</option>
-                <option value="Transport / Diesel">Gaadi / Diesel / Petrol</option>
-                <option value="New Campers / Jars">Naye Camper / Jar Kharid</option>
-                <option value="Electricity / Staff">Bijli / Staff Salary</option>
-                <option value="Other Expense">Anya Kharcha (Other)</option>
+                <option value="Maintenance">Plant Maintenance</option>
+                <option value="Fuel/Delivery">Fuel / Delivery</option>
+                <option value="Material">Jar / Cap / Label</option>
+                <option value="Other">Other</option>
               </select>
             </div>
-            <div>
-              <label>Kharcha Rashi (₹)</label>
-              <input type="number" id="expAmount" placeholder="500" min="1" />
-            </div>
           </div>
-          <div class="row">
-            <div>
-              <label>Tarikh (Date)</label>
-              <input type="date" id="expDate" />
-            </div>
-            <div>
-              <label>Vivaran (Note)</label>
-              <input type="text" id="expNote" placeholder="e.g. Filter change / Diesel" />
-            </div>
-          </div>
-          <button class="btn bg-red" onclick="addExpense()">Kharcha Save Karein</button>
+          <button class="btn btn-red" onclick="addExpense()">Kharch Save Karein</button>
         </div>
 
-        <!-- EXPENSE HISTORY LIST -->
         <div class="card">
-          <h3 style="margin:0 0 8px; font-size:15px;">Maintenance & Kharcha History</h3>
-          <div id="expenseList"></div>
+          <h3>Kul Kharch: <span id="statExpense">₹0</span></h3>
+          <ul id="expenseList" class="item-list"></ul>
         </div>
       </div>
 
+      <!-- TAB 6: MANUAL TDS LOG -->
+      <div id="tab-tds" class="tab-content">
+        <div class="card">
+          <h3 id="tdsFormTitle">Daily Water Quality / TDS Log</h3>
+          <input type="hidden" id="editTdsId" />
+          <div class="row-2">
+            <div>
+              <label>Date (Tarikh) *</label>
+              <input type="date" id="tdsDate" />
+            </div>
+            <div>
+              <label>TDS Reading (ppm) *</label>
+              <input type="number" id="tdsValue" placeholder="Jaise: 75" />
+            </div>
+          </div>
+          <label>Note / Shift (Subah / Sham / Filter Check)</label>
+          <input type="text" id="tdsNote" placeholder="Jaise: Morning RO output OK" />
+          <button class="btn btn-blue" id="saveTdsBtn" onclick="saveTdsLog()">TDS Record Save Karein</button>
+          <button class="btn btn-orange" id="cancelEditTdsBtn" onclick="resetTdsForm()" style="display:none; margin-top:8px;">Edit Cancel Karein</button>
+        </div>
+
+        <div class="card">
+          <h3>TDS History (Edit / Delete)</h3>
+          <ul id="tdsList" class="item-list"></ul>
+        </div>
+      </div>
     </div>
 
-    <!-- BOTTOM NAVIGATION (5 TABS) -->
+    <!-- Bottom Navigation -->
     <nav class="bottom-nav">
-      <button class="nav-btn active" id="nav-customers" onclick="switchTab('customers')">Supply</button>
-      <button class="nav-btn" id="nav-add" onclick="switchTab('add')">+ Grahak</button>
-      <button class="nav-btn" id="nav-sms" onclick="switchTab('sms')">7D SMS</button>
-      <button class="nav-btn" id="nav-events" onclick="switchTab('events')">Events</button>
-      <button class="nav-btn" id="nav-accounts" onclick="switchTab('accounts')">Hisab/Kharch</button>
+      <button class="nav-btn active" onclick="switchTab('tab-supply', this)">Supply</button>
+      <button class="nav-btn" onclick="switchTab('tab-grahak', this)">Grahak</button>
+      <button class="nav-btn" onclick="switchTab('tab-sms', this)">7D SMS</button>
+      <button class="nav-btn" onclick="switchTab('tab-events', this)">Events</button>
+      <button class="nav-btn" onclick="switchTab('tab-hisab', this)">Hisab</button>
+      <button class="nav-btn" onclick="switchTab('tab-tds', this)">TDS Log</button>
     </nav>
   </div>
 
-  <!-- FIREBASE SDK (Modular v10) -->
+  <!-- Firebase SDK -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // =========================================================================
-    // YAHAN APNA FIREBASE CONFIG PASTE KAREIN (Firebase Project Settings se)
-    // =========================================================================
+    // ==========================================
+    // YAHAN APNI FIREBASE API CONFIG PASTE KAREIN
+    // ==========================================
     const firebaseConfig = {
 
   apiKey: "AIzaSyA0CvexuibisZcEN-9lHfGWB1glm0ocdS8",
@@ -318,27 +285,28 @@
 
 };
 
-
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    let customersData = [];
-    let eventsData = [];
-    let expensesData = [];
+    let customers = [];
+    let transactions = [];
+    let events = [];
+    let expenses = [];
+    let tdsLogs = [];
 
-    // Default today's date in Expense form
-    document.getElementById("expDate").valueAsDate = new Date();
+    // Default today's date in TDS input
+    document.getElementById("tdsDate").value = new Date().toISOString().split('T')[0];
 
-    // AUTH STATE LISTENER
+    // Auth State Check
     onAuthStateChanged(auth, (user) => {
       if (user) {
-        document.getElementById("loginScreen").classList.add("hidden");
-        document.getElementById("appScreen").classList.remove("hidden");
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("appBox").style.display = "block";
         startLiveSync();
       } else {
-        document.getElementById("loginScreen").classList.remove("hidden");
-        document.getElementById("appScreen").classList.add("hidden");
+        document.getElementById("loginBox").style.display = "block";
+        document.getElementById("appBox").style.display = "none";
       }
     });
 
@@ -348,140 +316,385 @@
       try {
         await signInWithEmailAndPassword(auth, email, pass);
       } catch (err) {
-        document.getElementById("loginError").innerText = "Galat Email ya Password!";
+        alert("Login Error: " + err.message);
       }
     };
 
     window.logoutUser = () => signOut(auth);
 
-    // LIVE SYNC FROM FIRESTORE
     function startLiveSync() {
-      onSnapshot(query(collection(db, "customers"), orderBy("name")), (snap) => {
-        customersData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      onSnapshot(collection(db, "customers"), (snap) => {
+        customers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         renderCustomers();
-        updateAccountsSummary();
       });
-
-      onSnapshot(query(collection(db, "events"), orderBy("date", "desc")), (snap) => {
-        eventsData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      onSnapshot(collection(db, "transactions"), (snap) => {
+        transactions = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        updateSummary();
+      });
+      onSnapshot(collection(db, "events"), (snap) => {
+        events = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         renderEvents();
-        updateAccountsSummary();
+        updateSummary();
       });
-
-      onSnapshot(query(collection(db, "expenses"), orderBy("date", "desc")), (snap) => {
-        expensesData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      onSnapshot(collection(db, "expenses"), (snap) => {
+        expenses = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         renderExpenses();
-        updateAccountsSummary();
+        updateSummary();
+      });
+      onSnapshot(collection(db, "tds_logs"), (snap) => {
+        tdsLogs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        tdsLogs.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+        renderTdsLogs();
       });
     }
 
-    // ADD CUSTOMER
-    window.addCustomer = async () => {
-      const name = document.getElementById("cName").value.trim();
-      const phone = document.getElementById("cPhone").value.trim();
-      if (!name || !phone) return alert("Naam aur Mobile zaroori hai!");
-
-      await addDoc(collection(db, "customers"), {
-        name,
-        phone,
-        address: document.getElementById("cAddr").value.trim(),
-        rate: Number(document.getElementById("cRate").value) || 25,
-        pendingCampers: Number(document.getElementById("cPending").value) || 0,
-        dueBalance: Number(document.getElementById("cDue").value) || 0,
-        totalPaid: 0, // Ab tak daily grahak ne kul kitna jama kiya
-        lastSmsDate: Date.now()
-      });
-
-      document.getElementById("cName").value = "";
-      document.getElementById("cPhone").value = "";
-      document.getElementById("cAddr").value = "";
-      alert("Grahak safaltapoorvak jud gaya!");
-      switchTab("customers");
+    // Tab Navigation
+    window.switchTab = (tabId, btn) => {
+      document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      if (btn) btn.classList.add("active");
     };
 
-    // DAILY SUPPLY & RETURN
-    window.saveDailyEntry = async () => {
-      const id = document.getElementById("supplyCustomerSelect").value;
-      const c = customersData.find(x => x.id === id);
-      if (!c) return alert("Pehle grahak chunein!");
-
-      const del = Number(document.getElementById("delCount").value) || 0;
-      const ret = Number(document.getElementById("retCount").value) || 0;
-      const paid = Number(document.getElementById("paidToday").value) || 0;
-
-      const newPending = Math.max(0, (c.pendingCampers || 0) + del - ret);
-      const newDue = (c.dueBalance || 0) + (del * c.rate) - paid;
-      const newTotalPaid = (c.totalPaid || 0) + paid;
-
-      await updateDoc(doc(db, "customers", id), {
-        pendingCampers: newPending,
-        dueBalance: newDue,
-        totalPaid: newTotalPaid
+    // Summary Calculation
+    function updateSummary() {
+      let totalCampers = 0;
+      let totalMarketDue = 0;
+      customers.forEach(c => {
+        totalCampers += Number(c.pendingCampers) || 0;
+        totalMarketDue += Number(c.dueBalance) || 0;
       });
 
-      document.getElementById("paidToday").value = 0;
-      alert(`Updated! Khali Camper: ${newPending}, Total Bakaya: ₹${newDue}`);
-    };
-
-    // DIRECT PAYMENT RECEIVE FOR REGULAR CUSTOMER
-    window.receiveCustomerPayment = async (id, name, oldDue, oldPaid) => {
-      const amtStr = prompt(`${name} (Bakaya: ₹${oldDue}) se kitna payment jama hua?`, oldDue > 0 ? oldDue : "");
-      if (amtStr === null || amtStr.trim() === "") return;
-      const amt = Number(amtStr) || 0;
-      if (amt <= 0) return;
-
-      await updateDoc(doc(db, "customers", id), {
-        dueBalance: oldDue - amt,
-        totalPaid: (oldPaid || 0) + amt
-      });
-      alert(`₹${amt} jama ho gaye!`);
-    };
-
-    // RENDER CUSTOMERS & 7-DAY LIST
-    window.renderCustomers = () => {
-      const q = document.getElementById("searchBox").value.toLowerCase();
-      const listEl = document.getElementById("customerList");
-      const smsEl = document.getElementById("smsList");
-      const selEl = document.getElementById("supplyCustomerSelect");
-
-      listEl.innerHTML = "";
-      smsEl.innerHTML = "";
-      selEl.innerHTML = "";
-
-      let totalCampers = 0, totalMarketDue = 0;
-      const now = Date.now();
-      const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
-
-      customersData.forEach(c => {
-        totalCampers += (c.pendingCampers || 0);
-        totalMarketDue += (c.dueBalance || 0);
-
-        const opt = document.createElement("option");
-        opt.value = c.id;
-        opt.textContent = `${c.name} (Khali: ${c.pendingCampers} | ₹${c.dueBalance})`;
-        selEl.appendChild(opt);
-
-        const isInactive = c.lastSupplyDate && (now - c.lastSupplyDate > SEVEN_DAYS_MS);
-        const li = document.createElement("li");
-        li.style.cssText = "padding:10px; border-bottom:1px solid #eee; display:flex; justify-content:space-between; align-items:center;";
-        li.innerHTML = `
-          <div>
-            <strong>${c.name}</strong> ${isInactive ? '<span style="color:red;font-size:11px;">(7+ din se inactive)</span>' : ''}<br>
-            <small>Khali Camper: ${c.pendingCampers || 0} | Bakaya: ₹${c.dueBalance || 0}</small>
-          </div>
-          <button onclick="receiveCustomerPayment('${c.id}', '${c.name}', ${c.dueBalance || 0}, ${c.pendingCampers || 0})" style="padding:6px 10px; background:#0284c7; color:#fff; border:none; border-radius:6px;">Jama Karein</button>
-        `;
-        listEl.appendChild(li);
-
-        if (isInactive && smsEl) {
-          const smsLi = document.createElement("li");
-          smsLi.innerHTML = `${c.name} (${c.phone || 'No Phone'}) - 7 din se order nahi aaya`;
-          smsEl.appendChild(smsLi);
-        }
-      });
+      let supplyIncome = transactions.reduce((sum, t) => sum + (Number(t.paid) || 0), 0);
+      let eventIncome = events.reduce((sum, e) => sum + (Number(e.paid) || 0), 0);
+      let totalExp = expenses.reduce((sum, ex) => sum + (Number(ex.amount) || 0), 0);
 
       document.getElementById("statCampers").innerText = totalCampers;
       document.getElementById("statDue").innerText = "₹" + totalMarketDue;
+      document.getElementById("statNet").innerText = "₹" + (supplyIncome + eventIncome - totalExp);
+      document.getElementById("statExpense").innerText = "₹" + totalExp;
+    }
+
+    // Render Customers (Supply List, Dropdown, Manage List, 7D SMS)
+    window.renderCustomers = () => {
+      const search = (document.getElementById("searchCustInput")?.value || "").toLowerCase();
+      const listEl = document.getElementById("customerList");
+      const manageEl = document.getElementById("manageCustomerList");
+      const selectEl = document.getElementById("supplyCustSelect");
+      const smsEl = document.getElementById("smsList");
+
+      listEl.innerHTML = "";
+      manageEl.innerHTML = "";
+      smsEl.innerHTML = "";
+      const currentVal = selectEl.value;
+      selectEl.innerHTML = '<option value="">-- Grahak Chunein --</option>';
+
+      const today = new Date();
+
+      customers.forEach(c => {
+        // Dropdown option
+        const opt = document.createElement("option");
+        opt.value = c.id;
+        opt.textContent = `${c.name} (Bakaya: ₹${c.dueBalance || 0})`;
+        selectEl.appendChild(opt);
+
+        // 7-day inactive check
+        let isInactive = false;
+        if (c.lastOrderDate) {
+          const diffDays = (today - new Date(c.lastOrderDate)) / (1000 * 60 * 60 * 24);
+          if (diffDays >= 7) isInactive = true;
+        }
+
+        // Supply Tab Customer List
+        if (c.name.toLowerCase().includes(search) || (c.phone || "").includes(search)) {
+          const li = document.createElement("li");
+          li.innerHTML = `
+            <div>
+              <strong>${c.name}</strong> ${isInactive ? '<span style="color:red;font-size:11px;">(7D+)</span>' : ''}<br>
+              <small>Khali Camper: <b>${c.pendingCampers || 0}</b> | Bakaya: <b>₹${c.dueBalance || 0}</b></small>
+            </div>
+            <div class="action-btns">
+              <button class="sm-btn" style="background:#16a34a;" onclick="receiveCustomerPayment('${c.id}', '${c.name}', ${c.dueBalance || 0})">₹ Jama</button>
+              <button class="sm-btn" style="background:#d97706;" onclick="startEditCustomer('${c.id}')">Edit</button>
+              <button class="sm-btn" style="background:#dc2626;" onclick="deleteCustomer('${c.id}', '${c.name}')">Del</button>
+            </div>
+          `;
+          listEl.appendChild(li);
+        }
+
+        // Grahak Tab Manage List
+        const mLi = document.createElement("li");
+        mLi.innerHTML = `
+          <div>
+            <strong>${c.name}</strong> (₹${c.rate || 20}/camper)<br>
+            <small>${c.phone || 'No Phone'} | ${c.address || ''}</small>
+          </div>
+          <div class="action-btns">
+            <button class="sm-btn" style="background:#d97706;" onclick="startEditCustomer('${c.id}')">Edit</button>
+            <button class="sm-btn" style="background:#dc2626;" onclick="deleteCustomer('${c.id}', '${c.name}')">Delete</button>
+          </div>
+        `;
+        manageEl.appendChild(mLi);
+
+        // 7D SMS Tab List
+        if (isInactive || (c.pendingCampers || 0) > 0) {
+          const sLi = document.createElement("li");
+          const msg = encodeURIComponent(`Namaste ${c.name} ji, HS Crystal Water se yaad dilana tha ki aapke paas ${c.pendingCampers || 0} camper hain aur ₹${c.dueBalance || 0} bakaya hai. Kya aaj pani bhejna hai?`);
+          sLi.innerHTML = `
+            <div>
+              <strong>${c.name}</strong> (${c.phone || 'No Phone'})<br>
+              <small>Last Order: ${c.lastOrderDate || 'N/A'} | Camper: ${c.pendingCampers || 0}</small>
+            </div>
+            ${c.phone ? `<a href="https://wa.me/91${c.phone}?text=${msg}" target="_blank" class="sm-btn" style="background:#16a34a; text-decoration:none;">WhatsApp</a>` : ''}
+          `;
+          smsEl.appendChild(sLi);
+        }
+      });
+
+      selectEl.value = currentVal;
+      updateSummary();
+    };
+
+    // Add / Update Customer
+    window.saveCustomer = async () => {
+      const editId = document.getElementById("editCustId").value;
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const rate = Number(document.getElementById("custRate").value) || 20;
+      const address = document.getElementById("custAddress").value.trim();
+
+      if (!name) return alert("Grahak ka naam likhein!");
+
+      if (editId) {
+        await updateDoc(doc(db, "customers", editId), { name, phone, rate, address });
+        alert("Grahak ki jankari update ho gayi!");
+      } else {
+        await addDoc(collection(db, "customers"), {
+          name, phone, rate, address,
+          pendingCampers: 0,
+          dueBalance: 0,
+          lastOrderDate: new Date().toISOString().split('T')[0]
+        });
+        alert("Naya Grahak jud gaya!");
+      }
+      resetCustomerForm();
+    };
+
+    window.startEditCustomer = (custId) => {
+      const c = customers.find(x => x.id === custId);
+      if (!c) return;
+      switchTab('tab-grahak', document.querySelectorAll('.nav-btn')[1]);
+      document.getElementById("editCustId").value = c.id;
+      document.getElementById("custName").value = c.name;
+      document.getElementById("custPhone").value = c.phone || "";
+      document.getElementById("custRate").value = c.rate || 20;
+      document.getElementById("custAddress").value = c.address || "";
+      document.getElementById("custFormTitle").innerText = "Grahak Edit Karein";
+      document.getElementById("saveCustBtn").innerText = "Update Save Karein";
+      document.getElementById("cancelEditCustBtn").style.display = "block";
+    };
+
+    window.resetCustomerForm = () => {
+      document.getElementById("editCustId").value = "";
+      document.getElementById("custName").value = "";
+      document.getElementById("custPhone").value = "";
+      document.getElementById("custRate").value = 20;
+      document.getElementById("custAddress").value = "";
+      document.getElementById("custFormTitle").innerText = "Naya Grahak Jodein";
+      document.getElementById("saveCustBtn").innerText = "Grahak Save Karein";
+      document.getElementById("cancelEditCustBtn").style.display = "none";
+    };
+
+    window.deleteCustomer = async (custId, custName) => {
+      if (!confirm(`Kya aap sach mein "${custName}" ko delete karna chahte hain?`)) return;
+      await deleteDoc(doc(db, "customers", custId));
+      alert("Grahak delete ho gaya!");
+    };
+
+    // Daily Supply Entry
+    window.addSupply = async () => {
+      const custId = document.getElementById("supplyCustSelect").value;
+      const delivered = Number(document.getElementById("deliveredCount").value) || 0;
+      const returned = Number(document.getElementById("returnedCount").value) || 0;
+      const paid = Number(document.getElementById("paidAmount").value) || 0;
+
+      if (!custId) return alert("Pehle grahak chunein!");
+      const cust = customers.find(c => c.id === custId);
+      if (!cust) return;
+
+      const bill = delivered * (Number(cust.rate) || 20);
+      const newPending = Math.max(0, (Number(cust.pendingCampers) || 0) + delivered - returned);
+      const newDue = (Number(cust.dueBalance) || 0) + bill - paid;
+
+      await updateDoc(doc(db, "customers", custId), {
+        pendingCampers: newPending,
+        dueBalance: newDue,
+        lastOrderDate: new Date().toISOString().split('T')[0]
+      });
+
+      await addDoc(collection(db, "transactions"), {
+        custId, custName: cust.name, delivered, returned, paid, bill,
+        date: new Date().toISOString().split('T')[0]
+      });
+
+      document.getElementById("paidAmount").value = 0;
+      alert("Supply entry save ho gayi!");
+    };
+
+    // Direct Payment Receive
+    window.receiveCustomerPayment = async (custId, custName, currentDue) => {
+      const amt = Number(prompt(`${custName} ka bakaya ₹${currentDue} hai. Kitne rupaye jama hue?`));
+      if (!amt || amt <= 0) return;
+
+      await updateDoc(doc(db, "customers", custId), {
+        dueBalance: Math.max(0, currentDue - amt)
+      });
+      await addDoc(collection(db, "transactions"), {
+        custId, custName, delivered: 0, returned: 0, paid: amt, bill: 0,
+        date: new Date().toISOString().split('T')[0]
+      });
+      alert("Payment jama ho gayi!");
+    };
+
+    // Events Booking
+    window.addEvent = async () => {
+      const name = document.getElementById("eventName").value.trim();
+      const date = document.getElementById("eventDate").value;
+      const campers = Number(document.getElementById("eventCampers").value) || 0;
+      const amount = Number(document.getElementById("eventAmount").value) || 0;
+      const paid = Number(document.getElementById("eventPaid").value) || 0;
+
+      if (!name) return alert("Event ka naam likhein!");
+      await addDoc(collection(db, "events"), { name, date, campers, amount, paid });
+      document.getElementById("eventName").value = "";
+      document.getElementById("eventCampers").value = "";
+      document.getElementById("eventAmount").value = "";
+      document.getElementById("eventPaid").value = "";
+      alert("Event booking save ho gayi!");
+    };
+
+    window.renderEvents = () => {
+      const evList = document.getElementById("eventList");
+      evList.innerHTML = "";
+      events.forEach(ev => {
+        const due = (Number(ev.amount) || 0) - (Number(ev.paid) || 0);
+        const li = document.createElement("li");
+        li.innerHTML = `
+          <div>
+            <strong>${ev.name}</strong> <small>(${ev.date || 'No Date'})</small><br>
+            <small>Campers: ${ev.campers || 0} | Total: ₹${ev.amount || 0} | Bakaya: ₹${due}</small>
+          </div>
+          <button class="sm-btn" style="background:#dc2626;" onclick="deleteEvent('${ev.id}')">Del</button>
+        `;
+        evList.appendChild(li);
+      });
+    };
+
+    window.deleteEvent = async (id) => {
+      if (!confirm("Is event ko delete karein?")) return;
+      await deleteDoc(doc(db, "events", id));
+    };
+
+    // Expenses (Hisab Kharch)
+    window.addExpense = async () => {
+      const title = document.getElementById("expTitle").value.trim();
+      const amount = Number(document.getElementById("expAmount").value) || 0;
+      const category = document.getElementById("expCategory").value;
+
+      if (!title || amount <= 0) return alert("Kharch ka vivaran aur sahi rakam likhein!");
+      await addDoc(collection(db, "expenses"), {
+        title, amount, category,
+        date: new Date().toISOString().split('T')[0]
+      });
+      document.getElementById("expTitle").value = "";
+      document.getElementById("expAmount").value = "";
+      alert("Kharch save ho gaya!");
+    };
+
+    window.renderExpenses = () => {
+      const expList = document.getElementById("expenseList");
+      expList.innerHTML = "";
+      expenses.forEach(e => {
+        const li = document.createElement("li");
+        li.innerHTML = `
+          <div>
+            <strong>${e.title}</strong> - ₹${e.amount}<br>
+            <small>${e.category} | ${e.date || ''}</small>
+          </div>
+          <button class="sm-btn" style="background:#dc2626;" onclick="deleteExpense('${e.id}')">Del</button>
+        `;
+        expList.appendChild(li);
+      });
+    };
+
+    window.deleteExpense = async (id) => {
+      if (!confirm("Is kharch ko delete karein?")) return;
+      await deleteDoc(doc(db, "expenses", id));
+    };
+
+    // Manual TDS Log (Add, Edit, Delete with Date)
+    window.saveTdsLog = async () => {
+      const editId = document.getElementById("editTdsId").value;
+      const date = document.getElementById("tdsDate").value;
+      const tds = Number(document.getElementById("tdsValue").value);
+      const note = document.getElementById("tdsNote").value.trim();
+
+      if (!date || !tds) return alert("Date aur TDS reading (ppm) dono bharein!");
+
+      if (editId) {
+        await updateDoc(doc(db, "tds_logs", editId), { date, tds, note });
+        alert("TDS record update ho gaya!");
+      } else {
+        await addDoc(collection(db, "tds_logs"), { date, tds, note });
+        alert("TDS record save ho gaya!");
+      }
+      resetTdsForm();
+    };
+
+    window.renderTdsLogs = () => {
+      const list = document.getElementById("tdsList");
+      list.innerHTML = "";
+      tdsLogs.forEach(item => {
+        const li = document.createElement("li");
+        li.innerHTML = `
+          <div>
+            <strong style="color:#0284c7; font-size:15px;">${item.tds} ppm</strong> <small>(Date: ${item.date})</small><br>
+            <small>${item.note || 'No note'}</small>
+          </div>
+          <div class="action-btns">
+            <button class="sm-btn" style="background:#d97706;" onclick="startEditTds('${item.id}')">Edit</button>
+            <button class="sm-btn" style="background:#dc2626;" onclick="deleteTds('${item.id}')">Delete</button>
+          </div>
+        `;
+        list.appendChild(li);
+      });
+    };
+
+    window.startEditTds = (id) => {
+      const item = tdsLogs.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById("editTdsId").value = item.id;
+      document.getElementById("tdsDate").value = item.date;
+      document.getElementById("tdsValue").value = item.tds;
+      document.getElementById("tdsNote").value = item.note || "";
+      document.getElementById("tdsFormTitle").innerText = "TDS Record Edit Karein";
+      document.getElementById("saveTdsBtn").innerText = "Update TDS Record";
+      document.getElementById("cancelEditTdsBtn").style.display = "block";
+    };
+
+    window.resetTdsForm = () => {
+      document.getElementById("editTdsId").value = "";
+      document.getElementById("tdsDate").value = new Date().toISOString().split('T')[0];
+      document.getElementById("tdsValue").value = "";
+      document.getElementById("tdsNote").value = "";
+      document.getElementById("tdsFormTitle").innerText = "Daily Water Quality / TDS Log";
+      document.getElementById("saveTdsBtn").innerText = "TDS Record Save Karein";
+      document.getElementById("cancelEditTdsBtn").style.display = "none";
+    };
+
+    window.deleteTds = async (id) => {
+      if (!confirm("Kya aap is TDS entry ko delete karna chahte hain?")) return;
+      await deleteDoc(doc(db, "tds_logs", id));
     };
   </script>
 </body>
